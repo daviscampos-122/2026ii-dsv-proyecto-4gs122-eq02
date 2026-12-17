@@ -1,0 +1,57 @@
+/* lab04.css · Proyecto Semestral: estilos de elementos dinámicos de JS.
+   Usa las variables de base.css. */
+.estado:empty,
+.aviso:empty {
+  display: none;
+}
+
+.estado {
+  padding: var(--e2);
+  border-radius: var(--radio);
+  background-color: color-mix(in srgb, var(--primario) 10%, transparent);
+}
+
+.estado.con-error {
+  color: var(--error);
+  background-color: color-mix(in srgb, var(--error) 10%, transparent);
+}
+
+.estado button,
+.renovar {
+  min-height: 2.75rem;
+  margin-inline-start: var(--e2);
+  padding: 0 var(--e2);
+  border: 1px solid var(--primario);
+  border-radius: var(--radio);
+  background-color: var(--primario);
+  color: var(--sobre-primario);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.renovar {
+  margin-inline-start: 0;
+}
+
+.renovar:disabled {
+  border-color: var(--borde);
+  background-color: transparent;
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
+
+.motivo {
+  display: block;
+  margin-top: var(--e1);
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.aviso {
+  margin-top: var(--e2);
+  padding: var(--e2);
+  border-inline-start: 4px solid var(--primario);
+  background-color: var(--superficie);
+  border-radius: var(--radio);
+}

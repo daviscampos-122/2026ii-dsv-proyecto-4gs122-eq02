@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 img-src 'self';
+                 style-src 'self';
+                 base-uri 'self';
+                 form-action 'self'">
+  <meta name="description" content="Créditos del equipo, información del proyecto Biblioteca Universitaria y fuentes utilizadas.">
+  <meta name="author" content="Equipo 02, Grupo 4GS122">
+  <title>Créditos | Biblioteca Universitaria</title>
+  <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <script src="assets/js/menu.js" defer></script>
+</head>
+<body id="inicio">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <header>
+    <img src="assets/img/logo-biblioteca.svg" alt="" width="48" height="48">
+    <hgroup>
+      <h1>Créditos</h1>
+      <p>Equipo, alcance del proyecto y fuentes</p>
+    </hgroup>
+    <p>
+      Equipo 02 · Grupo 4GS122<br>
+      Héctor Alvarado · 4GS122-01<br>
+      Héctor Camaño · 4GS122-06<br>
+      Davis Campos · 4GS122-07<br>
+      Yasir Maizón · 4GS122-13
+    </p>
+  </header>
+
+  <nav id="menu" aria-label="Navegación del sitio">
+    <h2>La biblioteca</h2>
+    <ul>
+      <li><a href="index.html">Préstamo a domicilio</a></li>
+      <li><a href="catalogo.html">Catálogo y préstamos</a></li>
+      <li><a href="prestamo.html">Solicitar un préstamo</a></li>
+      <li><a href="creditos.html">Créditos</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+    <section id="equipo">
+      <h2>El equipo</h2>
+      <p>Proyecto semestral desarrollado por el Equipo 02 del grupo 4GS122.</p>
+      <ul class="tarjetas-equipo">
+        <li>
+          <h3>Héctor Alvarado</h3>
+          <p>Código: 4GS122-01</p>
+          <p>Aporte al maquetado, estilos y estructura del sitio.</p>
+        </li>
+        <li>
+          <h3>Héctor Camaño</h3>
+          <p>Código: 4GS122-06</p>
+          <p>Aporte a tablas, datos y comportamiento interactivo.</p>
+        </li>
+        <li>
+          <h3>Davis Campos</h3>
+          <p>Código: 4GS122-07</p>
+          <p>Aporte a formularios, validación y lógica de préstamos.</p>
+        </li>
+        <li>
+          <h3>Yasir Maizón</h3>
+          <p>Código: 4GS122-13</p>
+          <p>Aporte a navegación, revisión y pruebas del proyecto.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="proyecto">
+      <h2>Sobre el proyecto</h2>
+      <p>
+        <strong>Biblioteca Universitaria</strong> es un sitio web multipágina construido con
+        HTML5 semántico, CSS3 y JavaScript nativo, sin frameworks ni librerías externas.
+      </p>
+      <p>
+        La navegación compartida se carga con <code>fetch</code> y <code>DOMParser</code>, los
+        datos de catálogo y cuenta se consultan desde archivos JSON locales y se cuidan la
+        accesibilidad por teclado, el contraste y una política CSP estricta.
+      </p>
+    </section>
+
+    <section id="fuentes">
+      <h2>Fuentes y licencias</h2>
+      <ul>
+        <li>
+          Reglamento de referencia:
+          <a href="https://sistemadebibliotecas.utp.ac.pa/reglamento-de-sistema-de-bibliotecas"
+             target="_blank" rel="noopener noreferrer"><cite>Reglamento de Servicios
+             Bibliotecarios del Sistema de Bibliotecas</cite></a>.
+        </li>
+        <li>
+          Recursos visuales y tipográficos: logotipo propio/SVG local y fuentes configuradas en
+          la hoja base del proyecto.
+        </li>
+        <li>
+          Datos de prueba: los libros, préstamos, usuarios y correos de contacto son ficticios
+          con fines académicos.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <address>
+      <strong>Biblioteca Universitaria</strong><br>
+      Centro Regional de Veraguas, Santiago, Panamá<br>
+      <a href="mailto:prestamos@biblioteca.example">prestamos@biblioteca.example</a>
+    </address>
+    <p>Última actualización: <time datetime="2026-12-16">16 de diciembre de 2026</time>.</p>
+    <p><a href="#inicio">Volver arriba</a></p>
+    <p><small>Proyecto académico del curso Desarrollo de Software V, Universidad Tecnológica de Panamá, Centro Regional de Veraguas. El catálogo, los préstamos y los datos de contacto son ficticios.</small></p>
+  </footer>
+</body>
+</html>

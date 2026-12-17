@@ -1,0 +1,342 @@
+/* =====================================================================
+   base.css — Proyecto Semestral · Biblioteca Universitaria
+   Estilos base, paleta claro/oscuro, tipografía, navegación, layout
+   principal, pie y tarjetas de créditos.
+   ===================================================================== */
+
+:root {
+  /* Colores del modo claro */
+  --fondo: #f6f4ef;
+  --superficie: #ffffff;
+  --tinta: #1b2430;
+  --texto-suave: #4a5568;
+  --primario: #1e4e79;
+  --sobre-primario: #ffffff;
+  --acento: #b4532a;
+  --error: #b91c1c;
+  --borde: #cbd5e1;
+  --fila: #eef2f6;
+  --cabecera: var(--primario);
+  --sobre-cabecera: var(--sobre-primario);
+
+  /* Tipografías */
+  --fuente-base: Arial, Helvetica, sans-serif;
+  --fuente-titulos: "Lora", Georgia, serif;
+
+  /* Espaciado */
+  --e1: 0.5rem;
+  --e2: 1rem;
+  --e3: 1.5rem;
+  --e4: 2rem;
+  --e5: 3rem;
+
+  /* Bordes */
+  --radio: 0.5rem;
+  --radio-grande: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #11161d;
+    --superficie: #18202c;
+    --tinta: #e6edf5;
+    --texto-suave: #a3b1c6;
+    --primario: #5b9bd5;
+    --sobre-primario: #0d131a;
+    --acento: #e07a4f;
+    --error: #f87171;
+    --borde: #2c394b;
+    --fila: #1e2938;
+    --cabecera: #1e2d3d;
+    --sobre-cabecera: var(--tinta);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   2. Fuente de los títulos
+      Alojada en assets/fonts/: la política de seguridad del sitio solo
+      admite recursos propios ('self'). Licencia SIL OFL en OFL.txt.
+   --------------------------------------------------------------------- */
+@font-face {
+  font-family: "Lora";
+  src: url("../fonts/lora-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------
+   3. Base del documento
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-base);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fuente-titulos);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* ---------------------------------------------------------------------
+   4. Enlace para saltar al contenido y foco visible
+   --------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: var(--e2);
+  background-color: var(--primario);
+  color: var(--sobre-primario);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------
+   5. Cabecera
+      Flexbox con wrap: en el teléfono, logotipo y título en una línea y
+      los datos del equipo debajo; en pantallas anchas, todo en fila.
+   --------------------------------------------------------------------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e3);
+}
+
+header > img {
+  flex: 0 0 48px;
+}
+
+header > hgroup {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+header > hgroup h1,
+header > hgroup p {
+  margin: 0;
+}
+
+header > p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+@media (min-width: 64em) {
+  header > p {
+    flex: 0 1 auto;
+    margin-left: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   6. Menú del sitio
+      Las opciones en fila con gap; la página actual se marca con
+      aria-current="page", que además la anuncia el lector de pantalla.
+   --------------------------------------------------------------------- */
+nav {
+  padding-inline: var(--e3);
+}
+
+nav h2 {
+  font-size: 1.1rem;
+  margin-block: 0 var(--e1);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--e1) var(--e2);
+  color: var(--tinta);
+  text-decoration: none;
+  border-radius: var(--radio);
+}
+
+nav a[aria-current="page"] {
+  background-color: var(--primario);
+  color: var(--sobre-primario);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+   7. Distribución general con Grid
+      El main se centra con un ancho máximo (estrategia híbrida). En la
+      portada, que tiene <aside>, desde 64em el lateral va a la derecha.
+   --------------------------------------------------------------------- */
+main {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--e2);
+}
+
+@media (min-width: 64em) {
+  main:has(> aside) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    gap: var(--e3);
+    align-items: start;
+  }
+
+  main:has(> aside) > section {
+    grid-column: 1;
+  }
+
+  main:has(> aside) > aside {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    position: sticky;
+    top: var(--e2);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   8. Contenido: secciones, listas, cita, lateral y tarjetas de créditos
+   --------------------------------------------------------------------- */
+main > section {
+  margin-block: var(--e4);
+}
+
+main p,
+main li,
+main blockquote {
+  max-width: 65ch;
+}
+
+main ul,
+main ol {
+  padding-inline-start: var(--e3);
+}
+
+main li {
+  margin-block: var(--e1);
+}
+
+blockquote {
+  margin-inline: 0;
+  padding: var(--e2);
+  border-inline-start: 4px solid var(--acento);
+  background-color: var(--superficie);
+  border-radius: var(--radio);
+}
+
+dfn {
+  font-weight: 700;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+main > aside {
+  padding: var(--e3);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+}
+
+main > aside h2 {
+  margin-top: 0;
+}
+
+/* Tarjetas del equipo para creditos.html (RC1) */
+.tarjetas-equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--e3);
+  list-style: none;
+  padding: 0;
+  margin: var(--e3) 0 0;
+}
+
+.tarjetas-equipo > li {
+  max-width: none;
+  margin-block: 0;
+  padding: var(--e3);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.tarjetas-equipo h3 {
+  margin-top: 0;
+  margin-bottom: var(--e1);
+}
+
+.tarjetas-equipo p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------
+   9. Pie
+   --------------------------------------------------------------------- */
+footer {
+  padding: var(--e3);
+  background-color: var(--tinta);
+  color: var(--superficie);
+}
+
+footer a {
+  color: inherit;
+}
+
+footer a[href="#inicio"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: var(--e1);
+}
+
+/* ---------------------------------------------------------------------
+   10. Preferencias del usuario
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
